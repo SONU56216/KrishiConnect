@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiConnect | Agriculture Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Agriculture Platform</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="farmers">
+                <i class="fa-solid fa-users"></i>
+                <span>Farmers</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="marketplace">
+                <i class="fa-solid fa-store"></i>
+                <span>Marketplace</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="crops">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Crop Management</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="buyers">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Buyers</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="orders">
+                <i class="fa-solid fa-box"></i>
+                <span>Orders</span>
+            </a>
+        </nav>
+
+        <div class="menu-label">SYSTEM</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link" data-page="reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-circle-question"></i>
+                <h4>Need Help?</h4>
+                <p>Contact our agriculture support team.</p>
+                <button id="helpButton">Get Support</button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div class="profile-info">
+                    <strong>Sonu Sah</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3 id="pageTitle">Dashboard</h3>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="notification-btn" id="notificationButton">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="top-avatar">S</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content" id="dashboardPage">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <span class="welcome-tag">
+                        <i class="fa-solid fa-sun"></i>
+                        AGRICULTURE OVERVIEW
+                    </span>
+
+                    <h1>Grow Better, <br>Grow Together.</h1>
+
+                    <p>
+                        Manage your agricultural activities and connect
+                        with buyers through KrishiConnect.
+                    </p>
+
+                    <button class="primary-btn" id="marketplaceButton">
+                        Explore Marketplace
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="welcome-decoration">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your agriculture platform at a glance.</p>
+                </div>
+
+                <span class="live-status">
+                    <span></span> Live Overview
+                </span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="stat-label">Farmers</span>
+                    </div>
+                    <h2 id="farmerCount">125</h2>
+                    <p>Registered farmers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <h2 id="productCount">48</h2>
+                    <p>Available products</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <span class="stat-label">Orders</span>
+                    </div>
+                    <h2 id="orderCount">86</h2>
+                    <p>Total orders</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span class="stat-label">Buyers</span>
+                    </div>
+                    <h2 id="buyerCount">64</h2>
+                    <p>Registered buyers</p>
+                </div>
+
+            </div>
+
+            <!-- LOWER CONTENT -->
+            <div class="content-grid">
+
+                <!-- MARKETPLACE -->
+                <div class="panel marketplace-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Products</h2>
+                            <p>Fresh products from local farmers.</p>
+                        </div>
+
+                        <button class="text-btn" id="viewProductsButton">
+                            View All <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-list" id="productList">
+
+                        <div class="product-item">
+                            <div class="product-image tomato">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <div class="product-info">
+                                <h4>Fresh Tomatoes</h4>
+                                <p>Barju, Sunsari</p>
+                            </div>
+                            <div class="product-price">
+                                <strong>Rs. 60/kg</strong>
+                                <small>Available</small>
+                            </div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-image rice">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <div class="product-info">
+                                <h4>Fresh Paddy</h4>
+                                <p>Inaruwa, Sunsari</p>
+                            </div>
+                            <div class="product-price">
+                                <strong>Rs. 35/kg</strong>
+                                <small>Available</small>
+                            </div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-image potato">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <div class="product-info">
+                                <h4>Fresh Potatoes</h4>
+                                <p>Duhabi, Sunsari</p>
+                            </div>
+                            <div class="product-price">
+                                <strong>Rs. 45/kg</strong>
+                                <small>Available</small>
+                            </div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-image cauliflower">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div class="product-info">
+                                <h4>Cauliflower</h4>
+                                <p>Barju, Sunsari</p>
+                            </div>
+                            <div class="product-price">
+                                <strong>Rs. 50/kg</strong>
+                                <small>Available</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="panel quick-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Manage your platform.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button class="quick-action" data-action="farmers">
+                            <div class="quick-icon green">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+                            <span>
+                                <strong>Add Farmer</strong>
+                                <small>Register a new farmer</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button class="quick-action" data-action="marketplace">
+                            <div class="quick-icon orange">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+                            <span>
+                                <strong>Add Product</strong>
+                                <small>List agricultural products</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button class="quick-action" data-action="crops">
+                            <div class="quick-icon blue">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span>
+                                <strong>Manage Crops</strong>
+                                <small>Update crop information</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button class="quick-action" data-action="orders">
+                            <div class="quick-icon purple">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <span>
+                                <strong>View Orders</strong>
+                                <small>Track customer orders</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT ORDERS -->
+            <div class="panel orders-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Recent Orders</h2>
+                        <p>Latest marketplace transactions.</p>
+                    </div>
+
+                    <button class="text-btn" id="viewOrdersButton">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>PRODUCT</th>
+                                <th>BUYER</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTable">
+                            <tr>
+                                <td>#KC-1001</td>
+                                <td>Fresh Tomatoes</td>
+                                <td>Ram Traders</td>
+                                <td>Rs. 3,000</td>
+                                <td><span class="status delivered">Delivered</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#KC-1002</td>
+                                <td>Fresh Paddy</td>
+                                <td>Hari Wholesale</td>
+                                <td>Rs. 7,000</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#KC-1003</td>
+                                <td>Potatoes</td>
+                                <td>City Market</td>
+                                <td>Rs. 2,250</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#KC-1004</td>
+                                <td>Cauliflower</td>
+                                <td>Fresh Mart</td>
+                                <td>Rs. 4,500</td>
+                                <td><span class="status delivered">Delivered</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>© 2026 KrishiConnect. Built for Nepalese Agriculture.</p>
+                <span>Growing Together 🌱</span>
+            </footer>
+
+        </section>
+
+        <!-- OTHER PAGE PLACEHOLDER -->
+        <section class="placeholder-page" id="placeholderPage" hidden>
+            <div class="placeholder-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h2 id="placeholderTitle">Coming Soon</h2>
+            <p>This section is under development.</p>
+            <button class="primary-btn" id="backDashboard">
+                Back to Dashboard
+            </button>
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

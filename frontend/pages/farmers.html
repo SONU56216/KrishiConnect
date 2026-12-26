@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmers Management | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Farmer Management</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <div class="farmers-heading">
+            <div>
+                <h1>Farmers Management</h1>
+                <p>Register and manage your agricultural community.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="openFormButton">
+                <i class="fa-solid fa-plus"></i> Add Farmer
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="farmer-stats">
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <small>Total Farmers</small>
+                    <h2 id="totalFarmers">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon blue">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div>
+                    <small>Total Locations</small>
+                    <h2 id="totalLocations">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon orange">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <div>
+                    <small>Total Farm Area</small>
+                    <h2 id="totalArea">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FARMER FORM -->
+        <section class="farmer-form-panel" id="farmerFormPanel" hidden>
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="formTitle">Register New Farmer</h2>
+                    <p>Enter farmer information below.</p>
+                </div>
+
+                <button class="close-form" id="closeFormButton">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="farmerForm">
+
+                <input type="hidden" id="farmerId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="farmerName">Full Name *</label>
+                        <input type="text" id="farmerName"
+                               placeholder="Enter farmer name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerPhone">Phone Number *</label>
+                        <input type="tel" id="farmerPhone"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerLocation">Location *</label>
+                        <input type="text" id="farmerLocation"
+                               placeholder="e.g. Barju, Sunsari" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerArea">Farm Area (Acres) *</label>
+                        <input type="number" id="farmerArea"
+                               placeholder="Enter farm area"
+                               min="0.01" step="0.01" required>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelButton">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-farmer-btn" id="saveButton">
+                        <i class="fa-solid fa-user-plus"></i> Register Farmer
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- FARMER TABLE -->
+        <section class="farmers-table-panel">
+
+            <div class="farmers-table-heading">
+                <div>
+                    <h2>All Farmers</h2>
+                    <p>Manage registered farmers.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchFarmer"
+                           placeholder="Search farmers...">
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>FARMER</th>
+                            <th>PHONE</th>
+                            <th>LOCATION</th>
+                            <th>FARM AREA</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="farmersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-farmers" id="emptyFarmers" hidden>
+                <i class="fa-solid fa-users"></i>
+                <h3>No Farmers Found</h3>
+                <p>Register your first farmer to get started.</p>
+            </div>
+
+        </section>
+
+        <footer class="farmers-footer">
+            © 2026 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/farmers.js"></script>
+
+</body>
+</html>

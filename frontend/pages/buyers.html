@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyers Management | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Buyer Management</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <div class="farmers-heading">
+            <div>
+                <h1>Buyers Management</h1>
+                <p>Connect farmers with agricultural buyers.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="openBuyerForm">
+                <i class="fa-solid fa-plus"></i> Add Buyer
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="farmer-stats">
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <small>Total Buyers</small>
+                    <h2 id="totalBuyers">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon blue">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                    <small>Buyer Locations</small>
+                    <h2 id="buyerLocations">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon orange">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <small>Business Types</small>
+                    <h2 id="businessTypes">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BUYER FORM -->
+
+        <section class="farmer-form-panel" id="buyerFormPanel" hidden>
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="buyerFormTitle">Register New Buyer</h2>
+                    <p>Enter buyer information below.</p>
+                </div>
+
+                <button class="close-form" id="closeBuyerForm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="buyerForm">
+
+                <input type="hidden" id="buyerId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="buyerName">Buyer Name *</label>
+                        <input type="text" id="buyerName"
+                               placeholder="Enter buyer name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerPhone">Phone Number *</label>
+                        <input type="tel" id="buyerPhone"
+                               placeholder="Enter 10-digit phone"
+                               pattern="[0-9]{10}"
+                               maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerLocation">Location *</label>
+                        <input type="text" id="buyerLocation"
+                               placeholder="e.g. Inaruwa, Sunsari" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerBusiness">Business Type *</label>
+
+                        <select id="buyerBusiness" required>
+                            <option value="">Select business type</option>
+                            <option value="Wholesaler">Wholesaler</option>
+                            <option value="Retailer">Retailer</option>
+                            <option value="Trader">Trader</option>
+                            <option value="Cooperative">Cooperative</option>
+                            <option value="Agro Company">Agro Company</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="button" class="cancel-btn" id="cancelBuyer">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-farmer-btn" id="saveBuyer">
+                        <i class="fa-solid fa-user-plus"></i> Register Buyer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- BUYER TABLE -->
+
+        <section class="farmers-table-panel">
+
+            <div class="farmers-table-heading">
+
+                <div>
+                    <h2>All Buyers</h2>
+                    <p>Manage registered agricultural buyers.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search" id="searchBuyer"
+                           placeholder="Search buyers...">
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>BUYER</th>
+                            <th>PHONE</th>
+                            <th>LOCATION</th>
+                            <th>BUSINESS TYPE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="buyersTableBody"></tbody>
+                </table>
+
+            </div>
+
+            <div class="empty-farmers" id="emptyBuyers" hidden>
+                <i class="fa-solid fa-store"></i>
+                <h3>No Buyers Found</h3>
+                <p>Register your first buyer to get started.</p>
+            </div>
+
+        </section>
+
+        <footer class="farmers-footer">
+            © 2026 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="buyerToast"></div>
+
+<script src="../js/buyers.js"></script>
+
+</body>
+</html>
