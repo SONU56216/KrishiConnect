@@ -1,5 +1,5 @@
 from datetime import date    #package ho yo 
-from utils.storage import database, save_data
+from utils.storage import database, save_data #module ho yo
 
 
 # constants tuples ho yo
@@ -64,7 +64,7 @@ for key in ("farmers", "crops", "buyers", "products", "orders"):
 def register_farmer():
     print("\n--- Register Farmer ---")
 
-    farmer = {
+    farmer = {                                  # Dictionaries data types used and this is a nested dictionaries
         "id": get_id(database["farmers"]),
         "name": get_text("Farmer name: "),
         "phone": get_text("Phone number: "),
@@ -72,7 +72,7 @@ def register_farmer():
         "farm_area": get_number("Farm area (in acres): ")
     }
 
-    database["farmers"].append(farmer)
+    database["farmers"].append(farmer)   #list ko method use gareko xu .append vanera
     save()
 
     print("Farmer registered successfully!")
@@ -87,8 +87,8 @@ def view_farmers():
 
     for farmer in database["farmers"]:
         print(
-            f"ID: {farmer['id']} | "
-            f"Name: {farmer['name']} | "
+            f"ID: {farmer['id']} | "         #using lists inside a sets
+            f"Name: {farmer['name']} | "    
             f"Phone: {farmer['phone']} | "
             f"Location: {farmer['location']} | "
             f"Farm Area: {farmer['farm_area']} acres"
