@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Reports & Analytics</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <section class="farmers-heading">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Monitor agricultural activities and business performance.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="exportReport">
+                <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+        </section>
+
+        <!-- DATE FILTER -->
+        <section class="report-filter-panel">
+            <div>
+                <h3>Report Period</h3>
+                <p>Filter order and sales reports by date.</p>
+            </div>
+
+            <div class="report-date-controls">
+                <div>
+                    <label for="startDate">From</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div>
+                    <label for="endDate">To</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <button id="applyFilter" class="report-filter-button">
+                    Apply Filter
+                </button>
+
+                <button id="resetFilter" class="report-reset-button">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="report-section">
+            <div class="report-section-heading">
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>Overall records currently saved in this browser.</p>
+                </div>
+            </div>
+
+            <div class="report-stat-grid">
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <span>Total Farmers</span>
+                        <h2 id="reportFarmers">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon blue">
+                        <i class="fa-solid fa-shop"></i>
+                    </div>
+                    <div>
+                        <span>Total Buyers</span>
+                        <h2 id="reportBuyers">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon orange">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <div>
+                        <span>Total Products</span>
+                        <h2 id="reportProducts">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon purple">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <span>Crop Records</span>
+                        <h2 id="reportCrops">0</h2>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SALES SUMMARY -->
+        <section class="report-section">
+            <div class="report-section-heading">
+                <div>
+                    <h2>Sales & Orders Summary</h2>
+                    <p>Values calculated from orders in the selected date range.</p>
+                </div>
+            </div>
+
+            <div class="report-stat-grid">
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon green">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <span>Total Orders</span>
+                        <h2 id="reportOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <span>Pending Orders</span>
+                        <h2 id="reportPending">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon blue">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <span>Delivered Orders</span>
+                        <h2 id="reportDelivered">0</h2>
+                    </div>
+                </div>
+
+                <div class="report-stat-card">
+                    <div class="report-stat-icon purple">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div>
+                        <span>Cancelled Orders</span>
+                        <h2 id="reportCancelled">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="report-revenue-grid">
+
+                <div class="report-revenue-card">
+                    <span>Total Order Value</span>
+                    <h2 id="reportOrderValue">NPR 0</h2>
+                    <small>Excludes cancelled orders</small>
+                </div>
+
+                <div class="report-revenue-card delivered-revenue">
+                    <span>Delivered Sales</span>
+                    <h2 id="reportDeliveredSales">NPR 0</h2>
+                    <small>Value of delivered orders only</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ORDER STATUS -->
+        <section class="report-section">
+            <div class="report-section-heading">
+                <div>
+                    <h2>Order Status Report</h2>
+                    <p>Distribution of orders in the selected period.</p>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div id="orderStatusReport" class="status-report-list"></div>
+            </div>
+        </section>
+
+        <!-- MONTHLY SALES -->
+        <section class="report-section">
+            <div class="report-section-heading">
+                <div>
+                    <h2>Monthly Sales Report</h2>
+                    <p>Monthly delivered sales based on order date.</p>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div id="monthlySalesReport" class="monthly-report-list"></div>
+            </div>
+        </section>
+
+        <!-- CROP SUMMARY -->
+        <section class="report-section">
+            <div class="report-section-heading">
+                <div>
+                    <h2>Crop Production Summary</h2>
+                    <p>Crop records and cultivated area.</p>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div class="crop-summary-grid">
+                    <div>
+                        <span>Total Crop Records</span>
+                        <h2 id="cropRecordCount">0</h2>
+                    </div>
+
+                    <div>
+                        <span>Growing Crops</span>
+                        <h2 id="growingCropCount">0</h2>
+                    </div>
+
+                    <div>
+                        <span>Total Cultivated Area</span>
+                        <h2 id="cultivatedArea">0 acres</h2>
+                    </div>
+                </div>
+
+                <div class="report-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CROP</th>
+                                <th>RECORDS</th>
+                                <th>AREA (ACRES)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cropReportBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="report-empty" id="emptyCropReport" hidden>
+                    No crop records available.
+                </div>
+            </div>
+        </section>
+
+        <footer class="farmers-footer">
+            © 2027 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="reportToast"></div>
+
+<script src="../js/reports.js"></script>
+
+</body>
+</html>
