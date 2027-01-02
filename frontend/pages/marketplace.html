@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Unified Digital Agriculture Ecosystem</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <section class="farmers-heading">
+            <div>
+                <h1>Agriculture Marketplace</h1>
+                <p>Discover, manage and sell agricultural products.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="openProductForm">
+                <i class="fa-solid fa-plus"></i> Add Product
+            </button>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="farmer-stats marketplace-stats">
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon" style="background:#eaf5ed;color:#21834a">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <small>Total Products</small>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon" style="background:#fff4e5;color:#d99532">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                    <small>Total Quantity</small>
+                    <h2 id="totalQuantity">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon" style="background:#eaf1ff;color:#4b79c9">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <small>Product Locations</small>
+                    <h2 id="totalProductLocations">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT FORM -->
+        <section class="farmer-form-panel" id="productFormPanel" hidden>
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="productFormTitle">Add New Product</h2>
+                    <p>Enter your agricultural product details.</p>
+                </div>
+
+                <button class="close-form" id="closeProductForm" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" placeholder="e.g. Tomato" required maxlength="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCategory">Category *</label>
+                        <select id="productCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Grains">Grains</option>
+                            <option value="Pulses">Pulses</option>
+                            <option value="Spices">Spices</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productQuantity">Available Quantity *</label>
+                        <input type="number" id="productQuantity" min="0.01" step="0.01" placeholder="e.g. 500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productUnit">Unit *</label>
+                        <select id="productUnit" required>
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="quintal">Quintal</option>
+                            <option value="ton">Ton</option>
+                            <option value="piece">Piece</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productPrice">Price per Unit (NPR) *</label>
+                        <input type="number" id="productPrice" min="0.01" step="0.01" placeholder="e.g. 60" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productLocation">Location *</label>
+                        <input type="text" id="productLocation" placeholder="e.g. Barju, Sunsari" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerName">Farmer Name *</label>
+                        <input type="text" id="farmerName" placeholder="Enter farmer name" required maxlength="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerPhone">Farmer Phone *</label>
+                        <input type="tel" id="farmerPhone" placeholder="10-digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="harvestDate">Harvest / Availability Date *</label>
+                        <input type="date" id="harvestDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productAvailability">Availability *</label>
+                        <select id="productAvailability" required>
+                            <option value="Available">Available</option>
+                            <option value="Coming Soon">Coming Soon</option>
+                            <option value="Sold Out">Sold Out</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group marketplace-description">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" rows="3" maxlength="500" placeholder="Product quality, farming method or other details..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelProductForm">Cancel</button>
+                    <button type="submit" class="save-farmer-btn" id="saveProductButton">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- PRODUCT LIST -->
+        <section class="farmers-table-panel marketplace-panel">
+
+            <div class="farmers-table-heading marketplace-toolbar">
+                <div>
+                    <h2>Marketplace Products</h2>
+                    <p>Search and manage listed agricultural products.</p>
+                </div>
+
+                <div class="marketplace-filters">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="searchProduct" placeholder="Search products...">
+                    </div>
+
+                    <select id="filterCategory" class="marketplace-select">
+                        <option value="">All Categories</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Pulses">Pulses</option>
+                        <option value="Spices">Spices</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="filterAvailability" class="marketplace-select">
+                        <option value="">All Availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Coming Soon">Coming Soon</option>
+                        <option value="Sold Out">Sold Out</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="marketplace-grid" id="productsGrid"></div>
+
+            <div class="empty-farmers" id="emptyProducts" hidden>
+                <i class="fa-solid fa-store"></i>
+                <h3>No Products Found</h3>
+                <p>Add your first agricultural product or change your search.</p>
+            </div>
+
+        </section>
+
+        <footer class="farmers-footer">
+            © 2027 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+</div>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="product-modal" id="productModal" hidden>
+    <div class="product-modal-content">
+        <button class="modal-close" id="closeProductModal" type="button">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="productModalBody"></div>
+    </div>
+</div>
+
+<div class="toast" id="marketplaceToast"></div>
+
+<script src="../js/marketplace.js"></script>
+
+</body>
+</html>
