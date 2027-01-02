@@ -1692,3 +1692,162 @@ td {
     }
 }
 
+/* ==========================================
+   KRISHICONNECT - ORDERS MANAGEMENT
+========================================== */
+
+#orderFormPanel[hidden],
+#emptyOrders[hidden] {
+    display: none;
+}
+
+.order-stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.order-notes {
+    grid-column: 1 / -1;
+}
+
+#orderBuyer,
+#orderProduct,
+#orderPayment,
+#orderNotes {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5ebe5;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+#orderBuyer:focus,
+#orderProduct:focus,
+#orderPayment:focus,
+#orderNotes:focus {
+    border-color: #21834a;
+}
+
+#orderPrice,
+#orderTotal {
+    background: #f5f8f5;
+    color: #21834a;
+    font-weight: 700;
+}
+
+.order-help {
+    display: block;
+    color: #77847a;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.order-toolbar {
+    align-items: flex-start;
+}
+
+.order-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-filter-select {
+    min-width: 145px;
+    padding: 10px;
+    border: 1px solid #e5ebe5;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+}
+
+.order-filter-select:focus {
+    border-color: #21834a;
+}
+
+.order-status-select {
+    min-width: 115px;
+    padding: 7px 9px;
+    border: 1px solid #e5ebe5;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    outline: none;
+    background: #f5f8f5;
+    color: #536157;
+}
+
+.order-status-select:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.order-status-select.status-pending {
+    background: #fff4df;
+    color: #b47a1c;
+}
+
+.order-status-select.status-confirmed,
+.order-status-select.status-delivered {
+    background: #e8f7ed;
+    color: #21834a;
+}
+
+.order-status-select.status-processing,
+.order-status-select.status-shipped {
+    background: #eaf1ff;
+    color: #426bb5;
+}
+
+.order-status-select.status-cancelled {
+    background: #fff0ee;
+    color: #d45d50;
+}
+
+.order-stats .farmer-stat-card {
+    min-width: 0;
+}
+
+.order-stats .farmer-stat-card h2 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+    .order-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .order-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .order-toolbar {
+        flex-direction: column;
+    }
+
+    .order-filters {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .order-filters .search-box,
+    .order-filter-select {
+        width: 100%;
+    }
+
+    .order-filters .search-box input {
+        width: 100%;
+    }
+
+    .order-notes {
+        grid-column: auto;
+    }
+}
+

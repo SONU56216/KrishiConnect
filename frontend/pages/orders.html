@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Orders Management</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <section class="farmers-heading">
+            <div>
+                <h1>Orders Management</h1>
+                <p>Manage agricultural product orders and track deliveries.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="openOrderForm">
+                <i class="fa-solid fa-plus"></i> Create Order
+            </button>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="farmer-stats order-stats">
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon green">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div>
+                    <small>Total Orders</small>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <small>Pending Orders</small>
+                    <h2 id="pendingOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon blue">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+                <div>
+                    <small>Delivered Orders</small>
+                    <h2 id="deliveredOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon purple">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div>
+                    <small>Order Value</small>
+                    <h2 id="totalOrderValue">NPR 0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ORDER FORM -->
+        <section class="farmer-form-panel" id="orderFormPanel" hidden>
+
+            <div class="form-heading">
+                <div>
+                    <h2>Create New Order</h2>
+                    <p>Select a buyer and an available marketplace product.</p>
+                </div>
+
+                <button class="close-form" id="closeOrderForm" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="orderForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="orderBuyer">Registered Buyer</label>
+                        <select id="orderBuyer">
+                            <option value="">Select a registered buyer (optional)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderBuyerName">Buyer Name *</label>
+                        <input type="text" id="orderBuyerName" placeholder="Enter buyer name" required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderBuyerPhone">Buyer Phone *</label>
+                        <input type="tel" id="orderBuyerPhone" placeholder="10-digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderProduct">Marketplace Product *</label>
+                        <select id="orderProduct" required>
+                            <option value="">Select product</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderQuantity">Order Quantity *</label>
+                        <input type="number" id="orderQuantity" min="0.01" step="0.01" placeholder="Enter quantity" required>
+                        <small id="availableStock" class="order-help">Select a product to see available stock.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderPrice">Price per Unit (NPR)</label>
+                        <input type="text" id="orderPrice" readonly placeholder="Automatically calculated">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderTotal">Total Amount (NPR)</label>
+                        <input type="text" id="orderTotal" readonly value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderLocation">Delivery Location *</label>
+                        <input type="text" id="orderLocation" placeholder="Enter delivery location" required maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderPayment">Payment Method</label>
+                        <select id="orderPayment">
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Digital Wallet">Digital Wallet</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group order-notes">
+                        <label for="orderNotes">Order Notes</label>
+                        <textarea id="orderNotes" rows="3" maxlength="500" placeholder="Additional delivery or product instructions..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelOrderForm">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-farmer-btn" id="saveOrderButton">
+                        <i class="fa-solid fa-check"></i> Place Order
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- ORDERS TABLE -->
+        <section class="farmers-table-panel">
+
+            <div class="farmers-table-heading order-toolbar">
+                <div>
+                    <h2>All Orders</h2>
+                    <p>View orders and update their status.</p>
+                </div>
+
+                <div class="order-filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="searchOrder" placeholder="Search orders...">
+                    </div>
+
+                    <select id="filterOrderStatus" class="order-filter-select">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>BUYER</th>
+                            <th>PRODUCT</th>
+                            <th>QUANTITY</th>
+                            <th>TOTAL</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-farmers" id="emptyOrders" hidden>
+                <i class="fa-solid fa-receipt"></i>
+                <h3>No Orders Found</h3>
+                <p>Create an order or change your search filters.</p>
+            </div>
+
+        </section>
+
+        <footer class="farmers-footer">
+            © 2027 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="orderToast"></div>
+
+<script src="../js/orders.js"></script>
+
+</body>
+</html>
