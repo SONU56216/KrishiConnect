@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Management | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Crop Management</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <section class="farmers-heading">
+            <div>
+                <h1>Crop Management</h1>
+                <p>Monitor your crops, planting activities and harvest schedules.</p>
+            </div>
+
+            <button class="add-farmer-btn" id="openCropForm">
+                <i class="fa-solid fa-plus"></i> Add Crop
+            </button>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="farmer-stats crop-stats">
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon green">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <small>Total Crop Records</small>
+                    <h2 id="totalCrops">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon blue">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <small>Growing Crops</small>
+                    <h2 id="activeCrops">0</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon orange">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <div>
+                    <small>Total Cultivated Area</small>
+                    <h2 id="totalCropArea">0 acres</h2>
+                </div>
+            </div>
+
+            <div class="farmer-stat-card">
+                <div class="farmer-stat-icon purple">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <small>Upcoming Harvests</small>
+                    <h2 id="upcomingHarvests">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CROP FORM -->
+        <section class="farmer-form-panel" id="cropFormPanel" hidden>
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="cropFormTitle">Add New Crop</h2>
+                    <p>Enter crop and cultivation information.</p>
+                </div>
+
+                <button class="close-form" id="closeCropForm" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="cropForm">
+
+                <input type="hidden" id="cropId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="cropName">Crop Name *</label>
+                        <select id="cropName" required>
+                            <option value="">Select crop</option>
+                            <option value="Rice (Dhan)">Rice (Dhan)</option>
+                            <option value="Maize (Makai)">Maize (Makai)</option>
+                            <option value="Wheat (Gahu)">Wheat (Gahu)</option>
+                            <option value="Tomato">Tomato</option>
+                            <option value="Cauliflower">Cauliflower</option>
+                            <option value="Cabbage">Cabbage</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Leafy Vegetables (Saag)">Leafy Vegetables (Saag)</option>
+                            <option value="Banana (Kera)">Banana (Kera)</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropVariety">Crop Variety</label>
+                        <input type="text" id="cropVariety" placeholder="e.g. Hybrid, Local variety" maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropFarmer">Farmer Name *</label>
+                        <input type="text" id="cropFarmer" placeholder="Enter farmer name" required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropLocation">Farm Location *</label>
+                        <input type="text" id="cropLocation" placeholder="e.g. Barju, Sunsari" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropArea">Cultivated Area (Acres) *</label>
+                        <input type="number" id="cropArea" min="0.01" step="0.01" placeholder="e.g. 2.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropSeason">Growing Season *</label>
+                        <select id="cropSeason" required>
+                            <option value="">Select season</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Monsoon">Monsoon</option>
+                            <option value="Autumn">Autumn</option>
+                            <option value="Winter">Winter</option>
+                            <option value="Year-round">Year-round</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plantingDate">Planting Date *</label>
+                        <input type="date" id="plantingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="harvestDate">Expected Harvest Date *</label>
+                        <input type="date" id="harvestDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropIrrigation">Irrigation Source</label>
+                        <select id="cropIrrigation">
+                            <option value="Rainwater">Rainwater</option>
+                            <option value="Tube Well / Boring">Tube Well / Boring</option>
+                            <option value="River / Pond">River / Pond</option>
+                            <option value="Multiple Sources">Multiple Sources</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cropStatus">Crop Status *</label>
+                        <select id="cropStatus" required>
+                            <option value="Planned">Planned</option>
+                            <option value="Growing">Growing</option>
+                            <option value="Ready to Harvest">Ready to Harvest</option>
+                            <option value="Harvested">Harvested</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group crop-notes">
+                        <label for="cropNotes">Additional Notes</label>
+                        <textarea id="cropNotes" rows="3" maxlength="500" placeholder="Fertilizer, field condition, crop observations..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelCropForm">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-farmer-btn" id="saveCropButton">
+                        <i class="fa-solid fa-plus"></i> Add Crop
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- CROP TABLE -->
+        <section class="farmers-table-panel">
+
+            <div class="farmers-table-heading crop-toolbar">
+                <div>
+                    <h2>All Crops</h2>
+                    <p>View and manage registered crops.</p>
+                </div>
+
+                <div class="crop-filters">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="searchCrop" placeholder="Search crops...">
+                    </div>
+
+                    <select id="filterCropStatus" class="crop-filter-select">
+                        <option value="">All Status</option>
+                        <option value="Planned">Planned</option>
+                        <option value="Growing">Growing</option>
+                        <option value="Ready to Harvest">Ready to Harvest</option>
+                        <option value="Harvested">Harvested</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>CROP</th>
+                            <th>FARMER</th>
+                            <th>LOCATION</th>
+                            <th>AREA</th>
+                            <th>PLANTING DATE</th>
+                            <th>HARVEST DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cropsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-farmers" id="emptyCrops" hidden>
+                <i class="fa-solid fa-seedling"></i>
+                <h3>No Crops Found</h3>
+                <p>Add your first crop to start tracking cultivation.</p>
+            </div>
+
+        </section>
+
+        <footer class="farmers-footer">
+            © 2027 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="cropToast"></div>
+
+<script src="../js/crops.js"></script>
+
+</body>
+</html>

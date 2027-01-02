@@ -1539,3 +1539,156 @@ td {
     }
 }
 
+/* ==========================================
+   KRISHICONNECT - CROP MANAGEMENT
+========================================== */
+
+#cropFormPanel[hidden],
+#emptyCrops[hidden] {
+    display: none;
+}
+
+.crop-stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.crop-notes {
+    grid-column: 1 / -1;
+}
+
+#cropName,
+#cropSeason,
+#cropIrrigation,
+#cropStatus,
+#cropNotes {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5ebe5;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+#cropName:focus,
+#cropSeason:focus,
+#cropIrrigation:focus,
+#cropStatus:focus,
+#cropNotes:focus {
+    border-color: #21834a;
+}
+
+#cropNotes {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.crop-toolbar {
+    align-items: flex-start;
+}
+
+.crop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.crop-filter-select {
+    min-width: 145px;
+    padding: 10px;
+    border: 1px solid #e5ebe5;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+}
+
+.crop-filter-select:focus {
+    border-color: #21834a;
+}
+
+.crop-status-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.crop-planned {
+    background: #edf1ff;
+    color: #5574bf;
+}
+
+.crop-growing {
+    background: #e8f7ed;
+    color: #21834a;
+}
+
+.crop-ready {
+    background: #fff4df;
+    color: #b47a1c;
+}
+
+.crop-harvested {
+    background: #e8f0ff;
+    color: #426bb5;
+}
+
+.crop-failed {
+    background: #fff0ee;
+    color: #d45d50;
+}
+
+.crop-details-action {
+    background: #eaf5ed;
+    color: #21834a;
+}
+
+.crop-stats .farmer-stat-card {
+    min-width: 0;
+}
+
+.crop-stats .farmer-stat-card h2 {
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .crop-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .crop-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .crop-toolbar {
+        flex-direction: column;
+    }
+
+    .crop-filters {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .crop-filters .search-box,
+    .crop-filter-select {
+        width: 100%;
+    }
+
+    .crop-filters .search-box input {
+        width: 100%;
+    }
+
+    .crop-notes {
+        grid-column: auto;
+    }
+}
+

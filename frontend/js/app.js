@@ -69,6 +69,10 @@ const navLinks = document.querySelectorAll(".nav-link");
 function navigateToPage(page, link = null) {
 
     // DASHBOARD
+    if (page === "crops") {
+    window.location.href = "pages/crops.html";
+    return;
+}
     if (page === "dashboard") {
 
         navLinks.forEach(item => {
