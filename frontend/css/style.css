@@ -2187,3 +2187,466 @@ td {
     }
 }
 
+/* ==========================================
+   KRISHICONNECT - SETTINGS MANAGEMENT
+========================================== */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.settings-sidebar {
+    background: white;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-nav {
+    border: none;
+    background: transparent;
+    padding: 13px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #647168;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.settings-nav i {
+    width: 17px;
+}
+
+.settings-nav:hover,
+.settings-nav.active {
+    background: #eaf5ed;
+    color: #21834a;
+}
+
+.settings-content {
+    min-width: 0;
+}
+
+.settings-panel {
+    display: none;
+    background: white;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.settings-panel.active {
+    display: block;
+}
+
+.settings-panel-heading {
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.settings-panel-heading h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+    color: #26372a;
+}
+
+.settings-panel-heading p {
+    font-size: 12px;
+    color: #879189;
+}
+
+.settings-form-group {
+    margin-bottom: 20px;
+}
+
+.settings-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #465449;
+}
+
+.settings-form-group input,
+.settings-form-group textarea,
+.settings-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e1e9e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #344438;
+    background: white;
+    outline: none;
+}
+
+.settings-form-group input:focus,
+.settings-form-group textarea:focus,
+.settings-form-group select:focus {
+    border-color: #21834a;
+}
+
+.settings-form-group small {
+    display: block;
+    margin-top: 7px;
+    font-size: 10px;
+    color: #89948c;
+}
+
+.settings-save-btn,
+.settings-secondary-btn,
+.settings-danger-btn {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.settings-save-btn {
+    background: #21834a;
+    color: white;
+}
+
+.settings-save-btn:hover {
+    background: #176b3a;
+}
+
+.settings-option-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf1ed;
+    margin-bottom: 10px;
+}
+
+.settings-option-row h3 {
+    font-size: 13px;
+    color: #344438;
+    margin-bottom: 5px;
+}
+
+.settings-option-row p {
+    font-size: 11px;
+    color: #879189;
+}
+
+.settings-switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.settings-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.settings-switch-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #cbd5cd;
+    border-radius: 30px;
+    transition: 0.2s;
+}
+
+.settings-switch-slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.settings-switch input:checked + .settings-switch-slider {
+    background: #21834a;
+}
+
+.settings-switch input:checked + .settings-switch-slider::before {
+    transform: translateX(21px);
+}
+
+#saveAppearance {
+    margin-top: 22px;
+}
+
+.settings-data-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.settings-data-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #eaf5ed;
+    color: #21834a;
+}
+
+.settings-data-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-data-info h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #344438;
+}
+
+.settings-data-info p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #879189;
+}
+
+.settings-secondary-btn {
+    background: #eaf5ed;
+    color: #21834a;
+    white-space: nowrap;
+}
+
+.settings-danger-btn {
+    background: #fff0ee;
+    color: #d45d50;
+    white-space: nowrap;
+}
+
+.danger-icon {
+    background: #fff0ee;
+    color: #d45d50;
+}
+
+.settings-warning {
+    margin-top: 20px;
+    padding: 13px;
+    background: #fff8e9;
+    border-radius: 8px;
+    color: #a47a27;
+    font-size: 11px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.about-project {
+    text-align: center;
+    padding: 20px;
+}
+
+.about-logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #eaf5ed;
+    color: #21834a;
+    font-size: 28px;
+}
+
+.about-project h2 {
+    font-size: 22px;
+    color: #26372a;
+}
+
+.about-project p {
+    margin: 8px 0 12px;
+    font-size: 12px;
+    color: #879189;
+}
+
+.about-version {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eaf5ed;
+    color: #21834a;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.about-details {
+    margin-top: 15px;
+    border-top: 1px solid #edf1ed;
+}
+
+.about-details > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #edf1ed;
+    font-size: 12px;
+}
+
+.about-details span {
+    color: #879189;
+}
+
+.about-details strong {
+    color: #344438;
+    text-align: right;
+}
+
+.settings-compact .settings-panel {
+    padding: 17px;
+}
+
+.settings-compact .settings-form-group {
+    margin-bottom: 12px;
+}
+
+/* SETTINGS PAGE DARK MODE */
+
+.settings-dark {
+    background: #151c18;
+    color: #e4ebe5;
+}
+
+.settings-dark .farmers-header,
+.settings-dark .settings-sidebar,
+.settings-dark .settings-panel {
+    background: #202a23;
+    border-color: #354239;
+}
+
+.settings-dark .settings-nav {
+    color: #c0ccc2;
+}
+
+.settings-dark .settings-nav.active,
+.settings-dark .settings-nav:hover {
+    background: #2d4935;
+    color: #8de0a5;
+}
+
+.settings-dark .settings-panel-heading h2,
+.settings-dark .settings-option-row h3,
+.settings-dark .settings-data-info h3,
+.settings-dark .about-project h2,
+.settings-dark .about-details strong {
+    color: #e4ebe5;
+}
+
+.settings-dark .settings-panel-heading,
+.settings-dark .settings-option-row,
+.settings-dark .settings-data-card,
+.settings-dark .about-details,
+.settings-dark .about-details > div {
+    border-color: #354239;
+}
+
+.settings-dark .settings-form-group label {
+    color: #c5d0c7;
+}
+
+.settings-dark .settings-form-group input,
+.settings-dark .settings-form-group textarea,
+.settings-dark .settings-form-group select {
+    background: #18221b;
+    border-color: #354239;
+    color: #e4ebe5;
+}
+
+.settings-dark .settings-option-row p,
+.settings-dark .settings-data-info p,
+.settings-dark .about-project p,
+.settings-dark .about-details span {
+    color: #a1afa4;
+}
+
+.settings-dark .report-empty {
+    color: #a1afa4;
+}
+
+/* COMPACT LAYOUT */
+
+.settings-compact .settings-panel-heading {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+}
+
+.settings-compact .settings-option-row {
+    padding: 11px 0;
+}
+
+.settings-compact .settings-data-card {
+    padding: 12px 0;
+}
+
+@media (max-width: 800px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .settings-nav {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 550px) {
+    .settings-panel {
+        padding: 17px;
+    }
+
+    .settings-data-card {
+        flex-wrap: wrap;
+    }
+
+    .settings-data-info {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .settings-data-card > button,
+    .settings-data-card > div:last-child {
+        margin-left: 58px;
+    }
+
+    .about-details > div {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .about-details strong {
+        text-align: left;
+    }
+}
+

@@ -69,6 +69,10 @@ const navLinks = document.querySelectorAll(".nav-link");
 function navigateToPage(page, link = null) {
 
     // DASHBOARD
+    if (page === "settings") {
+    window.location.href = "pages/settings.html";
+    return;
+}
     if (page === "reports") {
     window.location.href = "pages/reports.html";
     return;

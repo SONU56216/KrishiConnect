@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | KrishiConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="farmers-page settings-page">
+
+    <header class="farmers-header">
+        <div class="farmers-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+                <h2>Krishi<span>Connect</span></h2>
+                <small>Application Settings</small>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+    </header>
+
+    <main class="farmers-container">
+
+        <section class="farmers-heading">
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your application preferences and data.</p>
+            </div>
+        </section>
+
+        <div class="settings-layout">
+
+            <!-- SETTINGS NAVIGATION -->
+            <aside class="settings-sidebar">
+                <button class="settings-nav active" data-target="generalSection">
+                    <i class="fa-solid fa-sliders"></i> General
+                </button>
+
+                <button class="settings-nav" data-target="profileSection">
+                    <i class="fa-solid fa-user"></i> Admin Profile
+                </button>
+
+                <button class="settings-nav" data-target="regionSection">
+                    <i class="fa-solid fa-globe"></i> Language & Region
+                </button>
+
+                <button class="settings-nav" data-target="appearanceSection">
+                    <i class="fa-solid fa-palette"></i> Appearance
+                </button>
+
+                <button class="settings-nav" data-target="dataSection">
+                    <i class="fa-solid fa-database"></i> Data Management
+                </button>
+
+                <button class="settings-nav" data-target="aboutSection">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </button>
+            </aside>
+
+            <!-- SETTINGS CONTENT -->
+            <div class="settings-content">
+
+                <!-- GENERAL -->
+                <section class="settings-panel active" id="generalSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>General Settings</h2>
+                        <p>Customize your application information.</p>
+                    </div>
+
+                    <form id="generalForm">
+
+                        <div class="settings-form-group">
+                            <label for="appName">Application Name</label>
+                            <input type="text" id="appName" maxlength="60" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="appDescription">Application Description</label>
+                            <textarea id="appDescription" rows="3" maxlength="300"></textarea>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="appLogo">Logo URL (Optional)</label>
+                            <input type="url" id="appLogo" placeholder="https://example.com/logo.png">
+                            <small>Enter a publicly accessible image URL.</small>
+                        </div>
+
+                        <button type="submit" class="settings-save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save General Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- PROFILE -->
+                <section class="settings-panel" id="profileSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>Admin Profile</h2>
+                        <p>Update the administrator's contact information.</p>
+                    </div>
+
+                    <form id="profileForm">
+
+                        <div class="settings-form-group">
+                            <label for="adminName">Full Name *</label>
+                            <input type="text" id="adminName" maxlength="80" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="adminEmail">Email Address</label>
+                            <input type="email" id="adminEmail" maxlength="120">
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="adminPhone">Phone Number</label>
+                            <input type="tel" id="adminPhone" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit phone number">
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="adminLocation">Location</label>
+                            <input type="text" id="adminLocation" maxlength="120" placeholder="e.g. Barju, Sunsari">
+                        </div>
+
+                        <button type="submit" class="settings-save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- REGION -->
+                <section class="settings-panel" id="regionSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>Language & Region</h2>
+                        <p>Choose your preferred language and regional format.</p>
+                    </div>
+
+                    <form id="regionForm">
+
+                        <div class="settings-form-group">
+                            <label for="appLanguage">Preferred Language</label>
+                            <select id="appLanguage">
+                                <option value="English">English</option>
+                                <option value="Nepali">Nepali</option>
+                            </select>
+                            <small>This saves your language preference. Full interface translation can be added later.</small>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="appCurrency">Currency</label>
+                            <select id="appCurrency">
+                                <option value="NPR">Nepalese Rupee (NPR)</option>
+                                <option value="INR">Indian Rupee (INR)</option>
+                                <option value="USD">US Dollar (USD)</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="appTimezone">Timezone</label>
+                            <select id="appTimezone">
+                                <option value="Asia/Kathmandu">Nepal (Asia/Kathmandu)</option>
+                                <option value="Asia/Kolkata">India (Asia/Kolkata)</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="settings-save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Region Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- APPEARANCE -->
+                <section class="settings-panel" id="appearanceSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>Appearance</h2>
+                        <p>Choose how the settings page looks.</p>
+                    </div>
+
+                    <div class="settings-option-row">
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>Use a dark theme on the Settings page.</p>
+                        </div>
+
+                        <label class="settings-switch">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="settings-switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-option-row">
+                        <div>
+                            <h3>Compact Layout</h3>
+                            <p>Reduce spacing in the Settings page.</p>
+                        </div>
+
+                        <label class="settings-switch">
+                            <input type="checkbox" id="compactModeToggle">
+                            <span class="settings-switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="settings-save-btn" id="saveAppearance">
+                        <i class="fa-solid fa-check"></i> Save Appearance
+                    </button>
+                </section>
+
+                <!-- DATA MANAGEMENT -->
+                <section class="settings-panel" id="dataSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>Data Management</h2>
+                        <p>Back up, restore or reset your application data.</p>
+                    </div>
+
+                    <div class="settings-data-card">
+                        <div class="settings-data-icon">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+
+                        <div class="settings-data-info">
+                            <h3>Export Backup</h3>
+                            <p>Download all farmers, buyers, products, crops, orders and settings as a JSON file.</p>
+                        </div>
+
+                        <button type="button" class="settings-secondary-btn" id="exportBackup">
+                            Export JSON
+                        </button>
+                    </div>
+
+                    <div class="settings-data-card">
+                        <div class="settings-data-icon">
+                            <i class="fa-solid fa-upload"></i>
+                        </div>
+
+                        <div class="settings-data-info">
+                            <h3>Restore Backup</h3>
+                            <p>Restore application data from a previously exported KrishiConnect JSON backup.</p>
+                        </div>
+
+                        <div>
+                            <input type="file" id="backupFile" accept=".json,application/json" hidden>
+                            <button type="button" class="settings-secondary-btn" id="importBackup">
+                                Import JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-data-card danger-card">
+                        <div class="settings-data-icon danger-icon">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+
+                        <div class="settings-data-info">
+                            <h3>Reset Application Data</h3>
+                            <p>Delete all locally stored farmers, buyers, products, crops and orders. This action cannot be undone.</p>
+                        </div>
+
+                        <button type="button" class="settings-danger-btn" id="resetData">
+                            Reset Data
+                        </button>
+                    </div>
+
+                    <div class="settings-warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Always export a backup before restoring or resetting data.</span>
+                    </div>
+
+                </section>
+
+                <!-- ABOUT -->
+                <section class="settings-panel" id="aboutSection">
+
+                    <div class="settings-panel-heading">
+                        <h2>About KrishiConnect</h2>
+                        <p>Information about this project.</p>
+                    </div>
+
+                    <div class="about-project">
+                        <div class="about-logo">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+
+                        <h2>KrishiConnect</h2>
+                        <p>Unified Digital Agriculture Ecosystem for Nepal</p>
+
+                        <span class="about-version">Version 1.0.0 · Frontend MVP</span>
+                    </div>
+
+                    <div class="about-details">
+                        <div>
+                            <span>Project</span>
+                            <strong>KrishiConnect</strong>
+                        </div>
+
+                        <div>
+                            <span>Initial Pilot</span>
+                            <strong>Barju, Sunsari, Nepal</strong>
+                        </div>
+
+                        <div>
+                            <span>Frontend</span>
+                            <strong>HTML, CSS, JavaScript</strong>
+                        </div>
+
+                        <div>
+                            <span>Storage</span>
+                            <strong>Browser LocalStorage</strong>
+                        </div>
+
+                        <div>
+                            <span>Future Backend</span>
+                            <strong>Python, Django REST Framework</strong>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+
+        <footer class="farmers-footer">
+            © 2027 KrishiConnect. Growing Together.
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="settingsToast"></div>
+
+<script src="../js/settings.js"></script>
+
+</body>
+</html>
